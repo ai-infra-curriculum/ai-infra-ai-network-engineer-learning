@@ -7,13 +7,13 @@ This chapter is the triage protocol for SDC and the link-level errors that often
 Primary references:
 
 - NVIDIA, *NVIDIA Data Center GPU Manager (DCGM)* — [developer.nvidia.com/dcgm](https://developer.nvidia.com/dcgm). DCGM user guide and the XID catalogue.
-- NVIDIA, *XID Errors* — [docs.nvidia.com/deploy/xid-errors](https://docs.nvidia.com/deploy/xid-errors/). The authoritative XID-to-fault mapping. <!-- needs-research: confirm current URL path at authoring time. -->
+- NVIDIA, *XID Errors* — [docs.nvidia.com/deploy/xid-errors/latest](https://docs.nvidia.com/deploy/xid-errors/latest/analyzing-xid-catalog.html). The authoritative XID-to-fault mapping (also published as the "Xid Catalog").
 - NVIDIA, *NVIDIA System Management Interface* — [docs.nvidia.com/deploy/nvidia-smi](https://docs.nvidia.com/deploy/nvidia-smi/). `nvidia-smi dmon`, `--query-retired-pages`.
 - NVIDIA, *DCGM Diagnostics* — [docs.nvidia.com/datacenter/dcgm/latest/dcgm-user-guide/dcgm-diagnostics.html](https://docs.nvidia.com/datacenter/dcgm/latest/dcgm-user-guide/dcgm-diagnostics.html). `dcgmi diag -r 3`, the deep validation suite.
 - NVIDIA, *mlxlink* — [docs.nvidia.com/networking/display/mlnxofedv](https://docs.nvidia.com/networking/display/mlnxofedv/). HCA physical-layer diagnostic.
 - IBTA, *PortCounters / PortRcvErrorDetails / PortXmitDiscardDetails* — IBA Volume 1. [infinibandta.org/ibta-specification](https://www.infinibandta.org/ibta-specification/).
 - IEEE 802.3bs — 200G/400G FEC specifications (RS(528,514) FEC definition). [standards.ieee.org/standard/802_3bs-2017](https://standards.ieee.org/standard/802_3bs-2017.html).
-- Google, *Silent Data Corruptions at Scale* (2021) — foundational industry paper on SDC in hyperscale clusters. [research.google/pubs/pub50906](https://research.google/pubs/pub50906/). <!-- needs-research: confirm paper URL at authoring time. -->
+- Hochschild, P. H. et al. (Google), *Cores that don't count*, HotOS 2021 — foundational industry paper on silent corrupt-execution events in hyperscale fleets. [sigops.org/s/conferences/hotos/2021/papers/hotos21-s01-hochschild.pdf](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s01-hochschild.pdf).
 - Meta Research, *Silent Data Corruptions at Scale* (Dixit et al., 2021) — complementary industry paper. [arxiv.org/abs/2102.11245](https://arxiv.org/abs/2102.11245).
 
 ## What SDC looks like at training time
@@ -46,7 +46,7 @@ DCGM (NVIDIA Data Center GPU Manager) is the production monitoring surface for N
 | 94 | Contained ECC error | Uncorrectable error contained; GPU remains functional for other work. |
 | 95 | Uncontained ECC error | Uncorrectable error uncontained; GPU unreliable. |
 
-This is a selection; the full catalogue is on NVIDIA's docs site. <!-- needs-research: confirm the XID numbers and classifications are current at authoring time — some XIDs have been added, renamed, or re-classified over driver releases. -->
+This is a selection; the authoritative catalogue is NVIDIA's Xid Errors document on `docs.nvidia.com/deploy/xid-errors`, which is the source of record because specific XID numbers and their containment / severity classifications evolve across driver releases.
 
 ### Reading XIDs
 

@@ -6,10 +6,10 @@ Primary references:
 
 - NVIDIA, *nccl-tests* — [github.com/NVIDIA/nccl-tests](https://github.com/NVIDIA/nccl-tests). README, build instructions, invocation patterns.
 - NVIDIA, *NCCL documentation* — [docs.nvidia.com/deeplearning/nccl](https://docs.nvidia.com/deeplearning/nccl/). Environment variables, tuner API, collective algorithms.
-- NVIDIA, *NCCL developer guide, `busbw` definition* — [docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/performance.html](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/performance.html). `busbw` is the useful bandwidth number; `algbw` is the raw payload bandwidth. <!-- needs-research: confirm current URL path at authoring time. -->
+- NVIDIA, *nccl-tests `PERFORMANCE.md`* — [github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md](https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md). The authoritative definition of `busbw` (the useful bandwidth number, directly comparable to the hardware ceiling) vs `algbw` (the raw payload bandwidth).
 - NVIDIA, *nccl-tests performance guide* — [github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md](https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md). Per-collective busbw formulas.
 - Horovod team / MPI Forum discussions of ring vs tree algorithms for AllReduce — general distributed-training context.
-- Rabenseifner, R., *Optimization of Collective Reduction Operations* — foundational paper on tree / ring algorithm selection; relevant to understanding why `nccl-tests` plots curve knees where it does. <!-- needs-research: add citation at authoring time. -->
+- Rabenseifner, R., *Optimization of Collective Reduction Operations*, ICCS 2004, Lecture Notes in Computer Science vol. 3036 — foundational paper on tree / ring algorithm selection for MPI reductions; relevant to understanding why `nccl-tests` plots curve knees where it does. [link.springer.com/chapter/10.1007/978-3-540-24685-5_1](https://link.springer.com/chapter/10.1007/978-3-540-24685-5_1).
 
 ## The five collectives — why each matters
 
@@ -138,8 +138,8 @@ NCCL chooses between **Ring** and **Tree** AllReduce algorithms dynamically, bas
 
 - **Ring** — each byte traverses every link in a ring. Optimal bandwidth usage at large messages; higher latency at small messages.
 - **Tree** — hierarchical reduction; lower latency at small messages, worse bandwidth at large.
-- **NVLS (NVLink SHARP)** — on H100 / H200 / B200 chassis with NVSwitch SHARP enabled, intra-node reductions run on the NVSwitch, cutting the intra-node traffic. Set `NCCL_ALGO=NVLS` to exercise. <!-- needs-research: confirm NVLS availability per platform at authoring time. -->
-- **CollNet** (SHARP on IB) — on IB fabrics with aggregation enabled in the switch tree, NCCL can reduce inside the IB fabric. `NCCL_COLLNET_ENABLE=1`. <!-- needs-research: confirm current flag name and support. -->
+- **NVLS (NVLink SHARP)** — on Hopper/Blackwell NVSwitch-equipped chassis (H100, H200, and B200 HGX/DGX) NCCL supports in-switch reductions to cut intra-node traffic; NCCL enables NVLS automatically on supported hardware, and `NCCL_NVLS_ENABLE` / `NCCL_ALGO=NVLS` can be used to control or force it.
+- **CollNet** (SHARP on IB) — on IB fabrics with SHARP-capable switches (e.g. Quantum-2) and the NCCL-SHARP plugin installed, NCCL can reduce inside the IB fabric when opted in with `NCCL_COLLNET_ENABLE=1`.
 
 The Tier 3 sweep should run **each algorithm you intend production to use** explicitly:
 

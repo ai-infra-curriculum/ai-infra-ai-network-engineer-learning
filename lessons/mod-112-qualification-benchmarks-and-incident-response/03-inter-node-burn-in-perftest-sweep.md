@@ -5,10 +5,10 @@ Tier 1 cleared the chassis. Tier 2 validates what sits between chassis: the HCA,
 Primary references:
 
 - Linux RDMA, *perftest* — [github.com/linux-rdma/perftest](https://github.com/linux-rdma/perftest). README, per-test man pages.
-- NVIDIA, *MLNX_OFED User Manual* — [docs.nvidia.com/networking/display/mlnxofedv](https://docs.nvidia.com/networking/display/mlnxofedv/). `rdma`, `mlxlink`, `show_gids`. <!-- needs-research: confirm current URL slug at authoring time. -->
+- NVIDIA, *MLNX_OFED Documentation* — index at [docs.nvidia.com/networking](https://docs.nvidia.com/networking/); current slug follows the `nvidia-mlnx-ofed-documentation-v<version>` pattern (e.g. `v24.10` LTS). Documents `rdma`, `mlxlink`, `show_gids`.
 - NVIDIA, *ConnectX-7 / ConnectX-6 Dx product briefs* — [nvidia.com/en-us/networking/ethernet-adapters](https://www.nvidia.com/en-us/networking/ethernet-adapters/). Per-port line rate for 400G / 200G.
 - InfiniBand Trade Association, *IBA Volume 1* — [infinibandta.org/ibta-specification](https://www.infinibandta.org/ibta-specification/). RDMA verbs, QP state machine, completion queue semantics.
-- IBTA, *RoCE v2 Annex A17* — Annex to the IBA volume; describes RoCEv2 encapsulation. <!-- needs-research: confirm Annex identifier and version at authoring time. -->
+- IBTA, *Annex A17: RoCEv2* — annex to the IBA Volume 1 specification (originally published with Release 1.2.1 in September 2014; carried forward in later releases). Describes RoCEv2's UDP/IP encapsulation and ECN-based congestion notification.
 
 ## What `perftest` actually tests
 
@@ -61,7 +61,7 @@ Flags that matter:
 - `-D <seconds>` is the duration; prefer this over `-n <iterations>` for reproducible soak.
 - `-x <gid-index>` is mandatory on RoCE — select the GIDv2 entry for IPv4-over-RoCEv2 or the GIDv2 for IPv6; `show_gids` lists them. Default GID index may be wrong and produce silent connectivity loss.
 - `--report_gbits` reports throughput in Gbps instead of MB/s. Keep the unit explicit; downstream parsing will thank you.
-- `--out_json <file>` writes machine-readable output. <!-- needs-research: confirm JSON output option name and version — the flag has evolved across `perftest` releases. -->
+- `--out_json` (with optional `--out_json_file=<file>`; default filename `perftest_out.json`) writes machine-readable output.
 
 A representative all-size sweep:
 
@@ -88,7 +88,7 @@ The `-a` mode walks every power-of-two size from 2 B to 8 MB, printing one line 
 For a ConnectX-7 at 400 Gbps nominal line rate, a healthy curve has two regimes:
 
 - **Small messages (≤ 1 KB).** Bandwidth is tiny because latency dominates; message rate is high.
-- **Large messages (≥ 64 KB).** Bandwidth asymptotes near line rate; message rate falls. At 8 MB you should see ~370–395 Gbps depending on overheads. <!-- needs-research: confirm the achievable `ib_write_bw` number for a 400G ConnectX-7 at 8 MB message, 4 QP, RC on the current MLNX_OFED release at authoring time. -->
+- **Large messages (≥ 64 KB).** Bandwidth asymptotes near line rate; message rate falls. At 8 MB with 4+ QPs on ConnectX-7 at 400G NDR, published and reported numbers converge on roughly 390 Gbps (near line rate), with precise values depending on firmware, OFED, and host configuration.
 
 The **knee** is where the curve transitions, typically around 8–16 KB. A knee pushed to higher message sizes, or a plateau that is 20% below line rate, is diagnostic:
 

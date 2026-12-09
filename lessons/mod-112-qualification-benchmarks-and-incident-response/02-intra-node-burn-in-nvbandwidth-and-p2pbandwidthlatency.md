@@ -7,7 +7,7 @@ Two tools dominate the modern DGX / HGX intra-node landscape: NVIDIA's `nvbandwi
 Primary references:
 
 - NVIDIA, *nvbandwidth* — [github.com/NVIDIA/nvbandwidth](https://github.com/NVIDIA/nvbandwidth). README, test list, example invocations.
-- NVIDIA, *cuda-samples* `p2pBandwidthLatencyTest` — [github.com/NVIDIA/cuda-samples](https://github.com/NVIDIA/cuda-samples). Source lives under `Samples/5_Domain_Specific/p2pBandwidthLatencyTest` in the current tree. <!-- needs-research: confirm the Samples sub-path in the release available at authoring time; NVIDIA reorganised the tree in 2024. -->
+- NVIDIA, *cuda-samples* `p2pBandwidthLatencyTest` — [github.com/NVIDIA/cuda-samples](https://github.com/NVIDIA/cuda-samples). Source lives under `Samples/5_Domain_Specific/p2pBandwidthLatencyTest` in the current tree (the sample moved from `1_Utilities/` to `5_Domain_Specific/` beginning with CUDA 11.8).
 - NVIDIA, *NVLink and NVSwitch* — [nvidia.com/en-us/data-center/nvlink](https://www.nvidia.com/en-us/data-center/nvlink/). Architecture; generation bandwidth claims.
 - NVIDIA, *NVIDIA Collective Communications Library (NCCL) Topology* — [docs.nvidia.com/deeplearning/nccl/user-guide](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html). `NCCL_TOPO_DUMP_FILE`, how NCCL reads the intra-node topology.
 - NVIDIA, *nvidia-smi topo -m* man page — [docs.nvidia.com/deploy/nvidia-smi](https://docs.nvidia.com/deploy/nvidia-smi/). The command that prints the host-side NVLink connectivity matrix.
@@ -15,12 +15,12 @@ Primary references:
 
 ## What the intra-node fabric actually looks like
 
-An H100 or H200 DGX / HGX host has eight GPUs, four NVSwitch chips, and a fully-connected NVLink mesh between GPUs and NVSwitches. On GB200 / NVL72 the topology reaches further — NVLink exits the chassis and crosses a rack-level NVLink Switch. Chapter 2 of `mod-102` has the physics; the number this chapter uses is: a single H100 NVLink port is 25 GB/s unidirectional, there are 18 ports per H100, aggregate per-GPU bandwidth to the switch fabric is nominally 450 GB/s unidirectional (900 GB/s bidirectional). <!-- needs-research: cross-check the per-port and aggregate numbers against the current NVIDIA H100 / H200 / B200 specs at authoring time. -->
+An H100 or H200 DGX / HGX host has eight GPUs, four NVSwitch chips, and a fully-connected NVLink mesh between GPUs and NVSwitches. On GB200 / NVL72 the topology reaches further — NVLink exits the chassis and crosses a rack-level NVLink Switch. Chapter 2 of `mod-102` has the physics; the number this chapter uses is: a single H100 NVLink 4.0 port is 25 GB/s unidirectional, there are 18 ports per H100, aggregate per-GPU bandwidth to the switch fabric is nominally 450 GB/s unidirectional and 900 GB/s bidirectional, per the NVIDIA H100 Tensor Core GPU datasheet.
 
 A correctly-wired H100 host has, between every GPU pair:
 
 - Four separate NVLink lanes (each via a different NVSwitch chip).
-- Bidirectional bandwidth **near** 900 GB/s. (The achieved number is below the theoretical line rate — expect ~700–750 GB/s in practice for `nvbandwidth`'s `device_to_device_memcpy_write_sm` test; the exact threshold depends on the platform.) <!-- needs-research: confirm the achievable measurement at the platform generation under test. -->
+- Bidirectional bandwidth **near** 900 GB/s. (The achieved number is below the theoretical line rate; copy-engine paths commonly land in the ~700 GB/s range on healthy H100 pairs, while SM-driven paths measure lower; the exact achievable figure depends on the platform and driver release, and the floor should be taken from the vendor's platform acceptance report rather than fixed here.)
 
 That matrix — eight by eight, bidirectional — is the Tier-1 artefact.
 

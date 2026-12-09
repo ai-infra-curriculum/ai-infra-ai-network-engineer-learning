@@ -9,7 +9,7 @@ Primary references:
 - NVIDIA, *NCCL environment variables* — [docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html). `NCCL_DEBUG`, `NCCL_DEBUG_SUBSYS`, async-error behaviour.
 - NVIDIA, *NCCL troubleshooting* — [docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting.html](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting.html).
 - PyTorch, *distributed Flight Recorder* — [pytorch.org/docs/stable/distributed.html](https://pytorch.org/docs/stable/distributed.html). `TORCH_NCCL_DUMP_ON_TIMEOUT`, `TORCH_NCCL_TRACE_BUFFER_SIZE`.
-- PyTorch Blog, *Introducing PyTorch Distributed Flight Recorder* — [pytorch.org/blog](https://pytorch.org/blog/) (search for Flight Recorder). <!-- needs-research: cite the specific post URL at authoring time. -->
+- PyTorch Blog, *Flight Recorder: A New Lens for Understanding NCCL Watchdog Timeouts* — [pytorch.org/blog/flight-recorder-a-new-lens-for-understanding-nccl-watchdog-timeouts](https://pytorch.org/blog/flight-recorder-a-new-lens-for-understanding-nccl-watchdog-timeouts/).
 - NVIDIA, *Nsight Systems user guide* — [docs.nvidia.com/nsight-systems](https://docs.nvidia.com/nsight-systems/). CUDA / NCCL timeline analysis.
 - IBTA, *IB port counter definitions* — in Volume 1. [infinibandta.org/ibta-specification](https://www.infinibandta.org/ibta-specification/).
 - `linux-rdma/infiniband-diags`, *perfquery* — [github.com/linux-rdma/infiniband-diags](https://github.com/linux-rdma/infiniband-diags). Reads IB `PortCounters`.
@@ -281,7 +281,7 @@ Evidence pattern:
 - Fabric counters clean.
 - Nsight shows a CUDA kernel that never completes on one rank's GPU.
 - `nvidia-smi dmon` shows the GPU at 100% utilisation with no step progress.
-- `dmesg` shows a recent DCGM XID (31, 79, 94, 48, ...; the specific XID depends on the fault). <!-- needs-research: cite the DCGM XID catalogue location at authoring time. -->
+- `dmesg` shows a recent DCGM XID (31, 79, 94, 48, ...; the specific XID depends on the fault). The authoritative XID-to-fault mapping is in NVIDIA's XID Errors documentation at [docs.nvidia.com/deploy/xid-errors/latest](https://docs.nvidia.com/deploy/xid-errors/latest/analyzing-xid-catalog.html).
 - The hang reproduces only on jobs that include that specific GPU.
 
 Remediation path: GPU quarantine, RMA. Chapter 9 (silent data corruption and link errors) is adjacent because the same hardware signals often appear in both workflows.

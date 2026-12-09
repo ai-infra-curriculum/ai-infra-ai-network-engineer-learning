@@ -14,8 +14,8 @@ Primary references:
 
 - Google SRE Book, Chapter 15, *Postmortem Culture: Learning from Failure* — [sre.google/sre-book/postmortem-culture](https://sre.google/sre-book/postmortem-culture/). The canonical blameless-post-mortem framework.
 - Google SRE Workbook, Chapter 10, *Postmortem Culture: Learning from Failure* — [sre.google/workbook/postmortem-culture](https://sre.google/workbook/postmortem-culture/).
-- *Learning Review Facilitator's Guide* (Google SRE) — practical facilitation. <!-- needs-research: confirm current URL at authoring time. -->
-- EU AI Act, Articles 15 and 72 — the high-risk AI system logging / event-recording requirements that apply to some AI training workloads. [eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689). <!-- needs-research: confirm Article numbers and regulation CELEX number at authoring time; the AI Act's implementation schedule is evolving. -->
+- Google SRE Workbook, Chapter 10 appendix / supplementary materials on postmortem facilitation — practical facilitation guidance (facilitator responsibilities, blameless framing, timeboxing).
+- EU AI Act (Regulation (EU) 2024/1689), Article 15 (*Accuracy, robustness and cybersecurity*) and Article 72 (*Post-market monitoring by providers and post-market monitoring plan for high-risk AI systems*) — obligations that may apply to the operation of high-risk AI systems trained or hosted on the pod. [eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689).
 - NIST AI Risk Management Framework (AI RMF 1.0) — [nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework/). "Measure" and "Manage" functions touch post-mortem discipline.
 - ITIL 4, *incident management* — operational IT process reference; terminology shared across SRE and ITSM tools.
 
@@ -208,7 +208,7 @@ The level of detail is higher than for a routine post-mortem, but the structure 
 
 ### EU AI Act specifics
 
-For high-risk AI systems under EU AI Act Article 15 (Accuracy, Robustness, Cybersecurity) and Article 72 (Post-market monitoring), training incidents on the pod may have reporting obligations if they affect the deployed model's conformity. The fabric contribution does not usually trigger those obligations directly (fabric fault → training delay → re-trained model from checkpoint → no systemic conformity issue), but the chain of evidence must exist to demonstrate the decision. <!-- needs-research: the EU AI Act regulatory text and implementation is evolving; cite current Article references and interpretation at authoring time. -->
+For high-risk AI systems, EU AI Act Article 15 (*Accuracy, robustness and cybersecurity*) and Article 72 (*Post-market monitoring*) frame the regime under which training incidents on the pod may have provider-side reporting or record-keeping implications if they affect the deployed model's conformity. The fabric contribution does not usually trigger those obligations directly (fabric fault → training delay → re-trained model from checkpoint → no systemic conformity issue), but the chain of evidence must exist to demonstrate the decision; the current Regulation text and the official implementation timetable should be consulted for the specific obligations in force at the time of the incident.
 
 Pragmatic rule: for pods hosting regulated workloads, assume the post-mortem contribution will be read by a non-engineer reviewer and write accordingly — define acronyms, cite the policy, name the specific decision-makers.
 

@@ -10,7 +10,7 @@ Primary references:
 - IEEE 802.1Qau — *Congestion Notification (QCN)* — [standards.ieee.org/standard/802_1Qau-2010](https://standards.ieee.org/standard/802_1Qau-2010.html).
 - RFC 3168, *The Addition of Explicit Congestion Notification (ECN) to IP* — [datatracker.ietf.org/doc/html/rfc3168](https://datatracker.ietf.org/doc/html/rfc3168).
 - RFC 8257, *Data Center TCP (DCTCP): TCP Congestion Control for Data Centers* — [datatracker.ietf.org/doc/html/rfc8257](https://datatracker.ietf.org/doc/html/rfc8257). The DCQCN heritage.
-- Zhu, Y. et al., *Congestion Control for Large-Scale RDMA Deployments* (DCQCN, SIGCOMM 2015) — foundational DCQCN paper. <!-- needs-research: cite DOI / ACM link at authoring time. -->
+- Zhu, Y. et al., *Congestion Control for Large-Scale RDMA Deployments*, SIGCOMM 2015 (DCQCN) — foundational DCQCN paper. DOI [10.1145/2785956.2787484](https://dl.acm.org/doi/10.1145/2785956.2787484).
 - NVIDIA, *NetQ documentation* — [docs.nvidia.com/networking-ethernet-software/cumulus-netq](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/). Telemetry APIs.
 - NVIDIA, *Spectrum-X Platform* — [nvidia.com/en-us/networking/spectrum-x](https://www.nvidia.com/en-us/networking/spectrum-x/). Adaptive routing, congestion control in modern RoCE fabrics.
 - OpenConfig interface and QoS counters — [openconfig.net/projects/models](https://www.openconfig.net/projects/models/).

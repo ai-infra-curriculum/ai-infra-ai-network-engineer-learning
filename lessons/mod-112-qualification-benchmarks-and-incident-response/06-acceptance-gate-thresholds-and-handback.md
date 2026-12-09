@@ -6,9 +6,9 @@ The gate itself is small — a few hundred lines of code and a YAML threshold fi
 
 Primary references:
 
-- NVIDIA, *ConnectX / Quantum / Spectrum data sheets* — the authoritative source for per-port BER, FEC, and retrain-event expectations. Links under [nvidia.com/en-us/networking](https://www.nvidia.com/en-us/networking/). <!-- needs-research: cite the specific document relevant to the hardware under qualification. -->
+- NVIDIA, *ConnectX / Quantum / Spectrum data sheets and firmware release notes* — the authoritative source for per-port BER, FEC, and retrain-event expectations for the specific adapter, switch, and firmware under qualification. Indexed under [nvidia.com/en-us/networking](https://www.nvidia.com/en-us/networking/) and [docs.nvidia.com/networking](https://docs.nvidia.com/networking/).
 - IEEE 802.3bs / 802.3cd / 802.3ck — 200G / 400G / 800G Ethernet FEC specifications. [standards.ieee.org/standard/802_3cd-2018](https://standards.ieee.org/standard/802_3cd-2018.html) and sibling standards.
-- InfiniBand Trade Association, *Volume 2 — Physical Specifications* — IBA FEC and BER requirements. [infinibandta.org/ibta-specification](https://www.infinibandta.org/ibta-specification/). <!-- needs-research: confirm current volume / version. -->
+- InfiniBand Trade Association, *IBA Volume 2 — Physical Specifications* (latest release 2.0, published 2025; preceded by Volume 2 Release 1.5 which carried the XDR physical specs) — IBA FEC and BER requirements. [infinibandta.org/ibta-specification](https://www.infinibandta.org/ibta-specification/).
 - NVIDIA, *mlxlink* documentation — [docs.nvidia.com/networking/display/mlnxofedv](https://docs.nvidia.com/networking/display/mlnxofedv/). The HCA tool that reads per-port physical-layer counters including FEC.
 - `linux-rdma/infiniband-diags`, *ibportstate*, *perfquery* — [github.com/linux-rdma/infiniband-diags](https://github.com/linux-rdma/infiniband-diags). Port state and performance counters on IB.
 - RFC 2544, *Benchmarking Methodology for Network Interconnect Devices* — [datatracker.ietf.org/doc/rfc2544](https://datatracker.ietf.org/doc/html/rfc2544). Older but canonical on measurement discipline.
@@ -182,7 +182,7 @@ Per-port, per-rail, per-HCA, over the burn-in run:
 
 | Counter | What it is | Threshold |
 |---|---|---|
-| Bit error rate (BER) | Error rate post-FEC | ≤ 1e-12 for 400G Ethernet; 1e-15 or better for IB. <!-- needs-research: confirm the current IBTA post-FEC BER target. --> |
+| Bit error rate (BER) | Error rate post-FEC | ≤ 1e-12 for 400G Ethernet; 1e-15 effective-BER-after-FEC is the target end-to-end on NVIDIA HDR/NDR InfiniBand systems. |
 | `symbol_error_counter` | Pre-FEC symbol errors | Several per hour acceptable on a healthy optic; dozens is a cable-swap signal. |
 | `local_link_integrity_errors` | LLI events (IB) | Zero; non-zero delta over a short run = marginal link. |
 | `fec_uncorrectable_block_counter` | FEC blocks the decoder could not recover | Must be 0 over the burn-in run; any non-zero → packet loss has occurred. |
@@ -228,7 +228,7 @@ A port passes link qualification if, over the burn-in window:
 - FEC correctable blocks rate ≤ vendor spec for the optic.
 - Symbol errors ≤ threshold per hour.
 - Link retrain events ≤ 1 over the full burn-in.
-- Lane-level signal eye opening (reported by `mlxlink -eye`) above threshold on every lane. <!-- needs-research: confirm the current mlxlink eye-opening flag at authoring time. -->
+- Lane-level signal eye opening (reported by `mlxlink -e`, which prints the per-lane eye-opening height/phase values; add `--port_type PCIE` to read the PCIe side) above threshold on every lane.
 
 A port that fails link qualification but passes the Tier 2 bandwidth test is a near-future failure. Hand-back criteria include link-level failures even if bandwidth and collective tiers passed.
 
