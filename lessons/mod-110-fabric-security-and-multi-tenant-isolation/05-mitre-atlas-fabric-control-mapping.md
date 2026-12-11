@@ -9,7 +9,7 @@ Primary references:
 - MITRE ATLAS — *Adversarial Threat Landscape for Artificial-Intelligence Systems* — [atlas.mitre.org](https://atlas.mitre.org/).
 - MITRE ATLAS matrix — [atlas.mitre.org/matrices/ATLAS](https://atlas.mitre.org/matrices/ATLAS).
 - MITRE ATT&CK for Enterprise — the sibling framework ATLAS extends — [attack.mitre.org](https://attack.mitre.org/).
-- CSA, *AI Model Risk Management Framework* — [cloudsecurityalliance.org/research/topics/ai-safety](https://cloudsecurityalliance.org/research/topics/ai-safety/). <!-- needs-research: verify current title of relevant CSA AI RMF document at authoring time. -->
+- Cloud Security Alliance AI-safety publications and the CSA AI Controls Matrix — [cloudsecurityalliance.org/research/topics/ai-safety](https://cloudsecurityalliance.org/research/topics/ai-safety/). Pick the specific framework (AICM, MAESTRO, CBRA, etc.) that matches the risk domain in scope.
 
 ## The slice: which ATLAS tactics touch the fabric
 
@@ -52,9 +52,9 @@ Credentials on an AI fabric include: control-plane credentials (SM master-key, U
 
 | Technique (short) | Fabric-relevant mechanism | Fabric control that defeats / detects | ATLAS ID |
 |---|---|---|---|
-| Steal credentials in transit (passive sniff) | Attacker on the untrusted inter-DC fibre reads cleartext credentials | **MACsec on inter-DC** (Ch. 1) + **IPsec / TLS terminating on DPU** (Ch. 3) | <!-- needs-research: current ATLAS ID for passive-credential interception --> |
-| Steal unprotected management credentials | Attacker on tenant host reads stored credentials for DPU / fabric | **DPU-held keys, not host-held** (Ch. 3); attestation-gated key release (Ch. 3) | <!-- needs-research: current ATLAS ID for unsecured credentials --> |
-| Compromise DPU firmware to steal keys | Supply-chain or firmware attack extracts long-term keys | **Signed + attested firmware** (Ch. 3); fleet-wide attestation service | <!-- needs-research: verify ATLAS has a specific supply-chain-firmware technique --> |
+| Steal credentials in transit (passive sniff) | Attacker on the untrusted inter-DC fibre reads cleartext credentials | **MACsec on inter-DC** (Ch. 1) + **IPsec / TLS terminating on DPU** (Ch. 3) | ATT&CK T1040 Network Sniffing (ATLAS inherits; no AI-specific sub-ID) |
+| Steal unprotected management credentials | Attacker on tenant host reads stored credentials for DPU / fabric | **DPU-held keys, not host-held** (Ch. 3); attestation-gated key release (Ch. 3) | AML.T0055 (Unsecured Credentials) |
+| Compromise DPU firmware to steal keys | Supply-chain or firmware attack extracts long-term keys | **Signed + attested firmware** (Ch. 3); fleet-wide attestation service | AML.T0010 (AI Supply Chain Compromise — Hardware variant) |
 | MKA pre-shared CAK leak | Shared CAK across edge switches extracts to a malicious edge | **Per-peer CAK via 802.1X EAP-TLS** (Ch. 1), not static PSK at scale | — |
 
 The dominant posture signal: *credentials in motion seen in plaintext*. If your fabric telemetry (sFlow samples, flow records) can detect a plaintext credential on a link that should be encrypted, you have the needed signal; it is usually a secondary IDS function rather than a primary fabric SLI. On the control-plane side, authentication-failure counts on 802.1X / RADIUS / MKA are the fabric-side credential-access detector.
@@ -65,7 +65,7 @@ Discovery on an AI fabric is: topology enumeration (which leaves exist, which ho
 
 | Technique (short) | Fabric-relevant mechanism | Fabric control that defeats / detects | ATLAS ID |
 |---|---|---|---|
-| Fabric-topology enumeration (IB) | SMPs issued from a compromised host enumerate the subnet | **SM-level SMP filtering** (`smpquery` restriction); non-default pKeys so default-partition SMP is blocked | <!-- needs-research: ATLAS vs ATT&CK coverage of IB-specific discovery --> |
+| Fabric-topology enumeration (IB) | SMPs issued from a compromised host enumerate the subnet | **SM-level SMP filtering** (`smpquery` restriction); non-default pKeys so default-partition SMP is blocked | No IB-specific ATLAS technique; ATT&CK T1046 (Network Service Discovery) inherited |
 | Service discovery (SNMP, LLDP leak) | Switch SNMP / LLDP reveals adjacent-device identity to a tenant host | Disable SNMPv1/v2 on tenant-facing switch ports; restrict LLDP TLVs; segregate management VLAN (Ch. 2) | — |
 | Host-enumeration within a tenant | Compromised host scans tenant VRF / pKey for other hosts | Tenant-scoped reachability (pKey / VRF, Ch. 2); DPU default-deny egress to non-whitelisted peers (Ch. 3) | — |
 | Cross-tenant host discovery | Attacker tries to reach other tenants from inside one tenant | pKey / VRF path isolation (Ch. 2); DPU firewall (Ch. 3) | — |
@@ -78,7 +78,7 @@ Lateral Movement on an AI fabric means an adversary moving from one host to anot
 
 | Technique (short) | Fabric-relevant mechanism | Fabric control that defeats / detects | ATLAS ID |
 |---|---|---|---|
-| Tenant-to-tenant lateral move on Ethernet | Compromised tenant A host attempts to reach tenant B host on shared fabric | **VRF + EVPN-VXLAN path isolation** (Ch. 2); **DPU default-deny firewall** (Ch. 3) | <!-- needs-research: ATLAS lateral-movement ID set --> |
+| Tenant-to-tenant lateral move on Ethernet | Compromised tenant A host attempts to reach tenant B host on shared fabric | **VRF + EVPN-VXLAN path isolation** (Ch. 2); **DPU default-deny firewall** (Ch. 3) | ATLAS Lateral Movement tactic AML.TA0015 (ATLAS inherits most sub-techniques from ATT&CK; pin the specific AML.T IDs to the current matrix) |
 | Tenant-to-tenant lateral move on IB | Compromised tenant A host attempts an RC QP against tenant B | **pKey enforcement** at switch and HCA (Ch. 2); DPU-gated QP creation (Ch. 3) | — |
 | RDMA-verbs-based exfiltration | Attacker uses raw RDMA READ against previously-registered remote MRs | DPU gates MR registration + remote-access rights (Ch. 3); per-tenant QP policer (Ch. 3) | — |
 | Host-compromise to DPU-compromise pivot | Attacker tries to escalate from host to DPU management plane | **DPU management-plane isolation** from host OOB (Ch. 3); attested DPU firmware (Ch. 3) | — |
@@ -92,7 +92,7 @@ Collection on an AI fabric means an adversary *gathering* model artefacts, train
 
 | Technique (short) | Fabric-relevant mechanism | Fabric control that defeats / detects | ATLAS ID |
 |---|---|---|---|
-| Gradient / activation collection via wire-tap | Passive capture on an un-encrypted link | MACsec on segments that carry gradient streams (Ch. 1); IPsec on cross-region if traversing untrusted substrate (Ch. 3) | <!-- needs-research: ATLAS Collection sub-IDs for in-transit data --> |
+| Gradient / activation collection via wire-tap | Passive capture on an un-encrypted link | MACsec on segments that carry gradient streams (Ch. 1); IPsec on cross-region if traversing untrusted substrate (Ch. 3) | AML.T0035 (AI Artifact Collection); ATT&CK T1040 (Network Sniffing) is the inherited in-transit technique |
 | Weights exfiltration from compromised host | Host-resident attacker reads weights from GPU, sends out tenant egress | DPU default-deny egress + egress policer (Ch. 3); per-tenant QoS limit (Ch. 2) does not stop it but caps it and makes exfiltration slow | — |
 | Training-data collection from storage fabric | Attacker reads tenant dataset off the parallel filesystem | Storage-fabric tenant isolation (pKey / VRF on the storage overlay) — this is `mod-108`'s concern, extended by this module's pKey / VRF policy | — |
 | Checkpoint collection in transit | Checkpoint shipped cross-site, intercepted | MACsec on inter-DC (Ch. 1); IPsec on cross-region (Ch. 3) | — |
@@ -139,7 +139,7 @@ A rough shape, drawn from the four tactics above:
 ...
 ```
 
-<!-- needs-research: pin specific AML.T identifiers in Exercise 5 against the current ATLAS matrix at authoring time. -->
+Exercise 5 pins the specific `AML.TXXXX` placeholders above against the current [ATLAS matrix](https://atlas.mitre.org/matrices/ATLAS) at the time of authoring — the IDs are version-current and should be refreshed when the matrix revises.
 
 ## Boundary with `ai-infra-security`
 

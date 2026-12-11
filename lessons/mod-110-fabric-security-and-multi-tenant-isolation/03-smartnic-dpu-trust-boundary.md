@@ -13,7 +13,7 @@ Primary references:
 
 - NVIDIA BlueField-3 DPU product brief — [nvidia.com/en-us/networking/products/data-processing-unit](https://www.nvidia.com/en-us/networking/products/data-processing-unit/).
 - NVIDIA DOCA SDK documentation — [docs.nvidia.com/doca](https://docs.nvidia.com/doca/).
-- AMD Pensando (Elba / Giglio / Salina) product documentation — [amd.com/en/products/accelerators/pensando](https://www.amd.com/en/products/accelerators/pensando.html). <!-- needs-research: confirm canonical naming of AMD Giglio DPU product line and current public documentation URLs at authoring time -->
+- AMD Pensando (Elba / Giglio / Salina) product documentation — [amd.com/en/products/data-processing-units/pensando](https://www.amd.com/en/products/data-processing-units/pensando.html). Per-SoC product briefs (e.g. [Giglio](https://www.amd.com/content/dam/amd/en/documents/pensando-technical-docs/product-briefs/pensando-giglio-product-brief.pdf), [Elba](https://www.amd.com/content/dam/amd/en/documents/pensando-technical-docs/product-briefs/pensando-elba-product-brief.pdf), [Salina](https://www.amd.com/content/dam/amd/en/documents/pensando-technical-docs/product-briefs/pensando-salina-product-brief.pdf)) are linked from that page.
 - NIST SP 800-207, *Zero Trust Architecture* — [doi.org/10.6028/NIST.SP.800-207](https://doi.org/10.6028/NIST.SP.800-207). Chapter 4 picks this up explicitly.
 - CSA, *SDP and Zero Trust* — [cloudsecurityalliance.org/research/topics/zero-trust](https://cloudsecurityalliance.org/research/topics/zero-trust/).
 
@@ -21,7 +21,7 @@ Primary references:
 
 A DPU is a smart NIC with four non-negotiable properties that make it a trust-boundary candidate:
 
-1. **Its own CPU complex and OS**, isolated from the host. On BlueField-3 this is an Arm A78 cluster running an Ubuntu-based BlueField OS or DOCA-based image; on Pensando Giglio / Elba it is an Arm cluster running the Pensando software stack. <!-- needs-research: verify current Pensando/Giglio Arm core detail against vendor docs at authoring time -->
+1. **Its own CPU complex and OS**, isolated from the host. On BlueField-3 this is up to 16 Armv8.2 Cortex-A78 cores running an Ubuntu-based BlueField OS / DOCA image; on Pensando Elba and Giglio it is a 16-core Cortex-A72 cluster running the Pensando software stack (see the [AMD Pensando Giglio product brief](https://www.amd.com/content/dam/amd/en/documents/pensando-technical-docs/product-briefs/pensando-giglio-product-brief.pdf)).
 2. **A hardware packet-processing pipeline** — P4-programmable or fixed-function — that enforces datapath policy without host involvement. On BlueField this is the ASAP² engine + eBPF / OVS-hardware offload; on Pensando it is the P4 pipeline.
 3. **A management plane disjoint from the host**, reachable over a separate OOB port or a dedicated management VF, with its own IP address, credentials, and lifecycle.
 4. **Attested boot / signed firmware** — the DPU can prove to an attestation service that it is running the firmware the platform owner expects, independent of the host.
@@ -96,7 +96,7 @@ DOCA is the software stack that runs on BlueField. Three parts you need to know:
 
 - **DOCA Flow** — API for programming the ASAP² pipeline (matches, actions, counters).
 - **DOCA Telemetry Service (DTS)** — exports DPU-side counters, flow records, and drop reasons in a schema the shared pipeline consumes.
-- **DOCA App Shield / Argus** — host introspection agents that read the host memory from the DPU side for security monitoring. <!-- needs-research: confirm current product name (App Shield vs Argus) against the latest DOCA release notes. -->
+- **DOCA Argus** (with the lower-level **DOCA App Shield** library underneath it) — host-introspection services that read host memory from the DPU side for runtime security monitoring (see the [DOCA Argus Service Guide](https://networking-docs.nvidia.com/doca/archive/3-5-0/doca-argus-service-guide)).
 
 A multi-tenant AI fabric uses all three: DOCA Flow installs the per-tenant pipeline, DTS exposes the per-tenant telemetry, and the host-introspection agent is the DPU-side detection control.
 
@@ -109,7 +109,7 @@ Operational differences worth calling out:
 - **Programming model.** BlueField = DOCA Flow + Arm-OS applications; Pensando = PSM (Policy and Services Manager) + P4 pipeline programs. If your team speaks P4 fluently, Pensando's model is more direct; if you want higher-level APIs and a richer Linux-on-DPU experience, BlueField is a better fit.
 - **Ecosystem fit.** BlueField is tightly integrated with the NVIDIA networking stack (Spectrum-X, UFM, NetQ, DOCA, Mellanox ConnectX heritage); Pensando is deployed via a vendor-neutral PSM (used in HPE Aruba, VMware, and classical enterprise contexts).
 - **Form factor and placement.** Both come in PCIe card and switch-embedded forms. In an AI fabric, the host-side DPU is the dominant placement; in a cloud IaaS context you may see "DSS" (distributed services switch) placements.
-- **Attestation and signing.** Both support signed firmware and attested boot; the specific attestation protocols differ and are picked by the fleet-wide attestation service. <!-- needs-research: cross-check Pensando attestation protocol detail (TPM2 vs SPDM) against latest AMD Pensando security docs. -->
+- **Attestation and signing.** Both support signed firmware and secure boot anchored in a hardware root of trust (e.g., the Elba / Giglio product briefs specify "secure boot with hardware root of trust"); the specific attestation protocol stack is vendor- and release-specific, so pin it against current security documentation when the fleet-wide attestation service is defined.
 
 The design question is almost never "which is strictly better"; it is "which matches the rest of our platform's management surface." An NVIDIA-heavy AI fabric converges to BlueField; a mixed-vendor fabric plus a strong P4 bench converges to Pensando.
 

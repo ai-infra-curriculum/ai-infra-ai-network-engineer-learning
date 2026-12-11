@@ -16,7 +16,7 @@ This exercise targets the five prerequisites Chapter 3 lists for calling a DPU a
 - Access to one of:
   - Physical BlueField-3 or BlueField-2 DPU in a host, DOCA installed.
   - NVIDIA DOCA containerised lab / sandbox.
-  - A simulated DPU environment that supports DOCA Flow + DTS (if available). <!-- needs-research: NVIDIA's current supported DOCA simulation path; falls back to physical hardware if none exists. -->
+  - A QEMU-aarch64 deployment of the NVIDIA `doca:devel` development container on an x86 server (per the [DOCA Developer Guide](https://docs.nvidia.com/doca/sdk/DOCA-Developer-Guide/index.html)). This emulates the Arm userspace only, not BlueField hardware devices, so hardware-specific flow and DTS validation still requires a physical DPU.
 
 ## Problem statement
 

@@ -104,7 +104,7 @@ So a minimum 16-byte overhead, 24 bytes if SCI is carried on the wire, per frame
 
 ### Latency impact
 
-GCM-AES in hardware is deterministic and small — vendor datasheets cite single-digit nanosecond port-added latency for the MACsec engine at 100 / 400 Gb/s. <!-- needs-research: cite concrete added-latency numbers for specific switch silicon (NVIDIA Spectrum, Arista 7800R3, Juniper PTX10K) if used in the lecture; vendors publish them in the product briefs. -->
+GCM-AES in hardware is deterministic and small — on current merchant and vendor switch silicon the MACsec engine's port-added latency is in the low-nanosecond range at 100 / 400 Gb/s. Read the exact value out of the specific product brief you intend to deploy.
 
 Where latency *can* bite:
 
@@ -116,7 +116,7 @@ Where latency *can* bite:
 
 On ASICs that have MACsec as a first-class engine (NVIDIA Spectrum-4, modern Broadcom Tomahawk and Jericho, Juniper Trio / Express), MACsec is at line rate for all cipher suites. On platforms where MACsec is a bolt-on (a separate crypto block, or a software path), throughput can fall below line rate under small-frame load — treat this as disqualifying for an AI fabric.
 
-For NICs: BlueField-3 and ConnectX-7 expose MACsec on the host-facing port; verify the firmware release and the specific SKU supports your chosen cipher suite before design-lock. <!-- needs-research: confirm specific MACsec cipher-suite support on ConnectX-7 and BlueField-3 against the latest NVIDIA DOCA release notes before finalising the chapter. -->
+For NICs: BlueField-3 and ConnectX-7 expose MACsec on the host-facing port — the hardware offload supports GCM-AES and GCM-AES-XPN with 128- and 256-bit keys and includes replay protection (see [DOCA "MACsec Full Offload"](https://networking-docs.nvidia.com/doca/archive/3-5-0/macsec-full-offload)). Verify the firmware release and specific SKU in the DOCA release notes before design-lock.
 
 ### Switch silicon cost
 

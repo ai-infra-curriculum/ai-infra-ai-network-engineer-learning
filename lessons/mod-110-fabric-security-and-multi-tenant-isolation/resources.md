@@ -38,15 +38,15 @@ Primary references for the chapters and exercises in this module. Standards firs
 
 - NVIDIA BlueField-3 product brief — [nvidia.com/en-us/networking/products/data-processing-unit](https://www.nvidia.com/en-us/networking/products/data-processing-unit/).
 - NVIDIA DOCA SDK documentation — [docs.nvidia.com/doca](https://docs.nvidia.com/doca/).
-- DOCA Flow programming guide — [docs.nvidia.com/doca/sdk/doca-flow](https://docs.nvidia.com/doca/sdk/doca-flow/). <!-- needs-research: confirm current URL slug at authoring time. -->
+- DOCA Flow programming guide — [docs.nvidia.com/doca/sdk/DOCA-Flow](https://docs.nvidia.com/doca/sdk/DOCA-Flow/index.html) (redirects to the current `networking-docs.nvidia.com` landing page).
 - DOCA Telemetry Service — [docs.nvidia.com/doca/sdk/doca-telemetry-service](https://docs.nvidia.com/doca/sdk/doca-telemetry-service/).
-- DOCA App Shield / Argus host-introspection documentation — [docs.nvidia.com/doca](https://docs.nvidia.com/doca/) (search "App Shield" / "Argus"). <!-- needs-research: confirm current product name against the latest DOCA release notes. -->
-- BlueField Networking Platform documentation — mode switch, firmware update, OOB management — [docs.nvidia.com/networking/display/bluefielddpuos](https://docs.nvidia.com/networking/display/bluefielddpuos/). <!-- needs-research: verify current document title at authoring time. -->
+- DOCA Argus host-introspection service — [DOCA Argus Service Guide](https://networking-docs.nvidia.com/doca/archive/3-5-0/doca-argus-service-guide). The older [DOCA App Shield](https://docs.nvidia.com/doca/sdk/nvidia-doca-app-shield-agent-application-guide.pdf) library remains available as the lower-level building block beneath Argus.
+- NVIDIA *BlueField Modes of Operation* (mode switch, firmware update, OOB management) — [docs.nvidia.com/doca/sdk/bluefield-modes-of-operation](https://docs.nvidia.com/doca/sdk/bluefield-modes-of-operation/index.html).
 - NVIDIA MLNX_OFED / DOCA user manual (ConnectX-7 and BlueField-3 integration) — [docs.nvidia.com/networking/display/mlnxofedv](https://docs.nvidia.com/networking/display/mlnxofedv/).
 
 ## AMD Pensando DPU stack (Chapter 3 compare-point)
 
-- AMD Pensando product page — [amd.com/en/products/accelerators/pensando](https://www.amd.com/en/products/accelerators/pensando.html). <!-- needs-research: confirm Giglio product naming and documentation URLs at authoring time. -->
+- AMD Pensando product page — [amd.com/en/products/data-processing-units/pensando](https://www.amd.com/en/products/data-processing-units/pensando.html). Per-SoC product briefs: [Giglio](https://www.amd.com/content/dam/amd/en/documents/pensando-technical-docs/product-briefs/pensando-giglio-product-brief.pdf), [Elba](https://www.amd.com/content/dam/amd/en/documents/pensando-technical-docs/product-briefs/pensando-elba-product-brief.pdf), [Salina](https://www.amd.com/content/dam/amd/en/documents/pensando-technical-docs/product-briefs/pensando-salina-product-brief.pdf).
 - Pensando PSM (Policy and Services Manager) documentation — reachable from the product page. The policy plane analogue to NVIDIA DOCA.
 - Pensando P4 pipeline references — product briefs and whitepapers from the AMD Pensando page.
 
