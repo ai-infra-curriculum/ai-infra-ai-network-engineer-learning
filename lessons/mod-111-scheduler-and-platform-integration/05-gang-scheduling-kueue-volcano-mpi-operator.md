@@ -128,7 +128,7 @@ When to use Volcano instead of Kueue:
 | Already standardised on default scheduler for all workloads | Kueue |
 | Want MPIJob / PyTorchJob with gang semantics with minimum disruption | Kueue + Kubeflow operators |
 
-The two can coexist — Kueue manages ClusterQueues, admits Workloads, then delegates to Volcano as the scheduler. This is the shape several production fleets converge on; Kueue decides *whether*, Volcano decides *where*. <!-- needs-research: confirm Kueue-Volcano integration maturity against the current Kueue release notes; some combinations need specific versions. -->
+The two can coexist — Kueue manages ClusterQueues, admits Workloads, then delegates placement to Volcano by setting the pod template's `schedulerName` to Volcano. This is the shape several production AI fleets converge on; Kueue decides *whether*, Volcano decides *where*. Version-pairing still matters — Kueue's Workload integrations and Volcano's PodGroup semantics are both evolving — so track compatibility against the current Kueue and Volcano release notes before committing to a specific pair.
 
 ## Layer 3 — Kubeflow MPI Operator (workload shape)
 

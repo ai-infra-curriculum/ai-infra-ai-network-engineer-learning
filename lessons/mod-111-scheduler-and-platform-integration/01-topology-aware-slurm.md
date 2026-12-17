@@ -11,7 +11,7 @@ Primary references:
 - SchedMD, `slurm.conf(5)` — [slurm.schedmd.com/slurm.conf.html](https://slurm.schedmd.com/slurm.conf.html).
 - SchedMD, *MPI and UPC Users Guide* (PMIx / PMI-2 integration) — [slurm.schedmd.com/mpi_guide.html](https://slurm.schedmd.com/mpi_guide.html).
 - OpenPMIx, *PMIx Standard v4.x* — [pmix.github.io/standard](https://pmix.github.io/standard/).
-- `linux-rdma/ibnetdiscover`, `ibtracert` — [linux-rdma.org/man/ibnetdiscover.8](https://linux-rdma.org/man/ibnetdiscover.8) (and the sibling `ibtracert(8)`). <!-- needs-research: verify current man-page URL at authoring time. -->
+- `ibnetdiscover(8)` and `ibtracert(8)` from `linux-rdma/infiniband-diags` — [github.com/linux-rdma/infiniband-diags](https://github.com/linux-rdma/infiniband-diags) (man-page source under `doc/man/`).
 - NVIDIA UFM REST API (fabric tree export) — [docs.nvidia.com/networking/display/ufmenterpriseumlatest](https://docs.nvidia.com/networking/display/ufmenterpriseumlatest/).
 - NVIDIA Cumulus NetQ CLI / API — [docs.nvidia.com/networking-ethernet-software/cumulus-netq](https://docs.nvidia.com/networking-ethernet-software/cumulus-netq/).
 
@@ -30,7 +30,7 @@ The `topology/tree` plugin reads `topology.conf` and builds an internal switch t
 
 `topology/tree` also understands non-leaf detail: a node declared under a leaf whose parent is a spine gives the scheduler a two-level view. Three-level trees (leaf, spine, super-spine) are supported.
 
-Alternate plugin: `topology/block` is the newer block-based replacement that models rail-affinity more naturally; see [slurm.schedmd.com/topology.html](https://slurm.schedmd.com/topology.html) for the current status. This chapter uses `topology/tree` because it is the deployed default on the majority of production AI clusters as of authoring. <!-- needs-research: confirm plugin maturity and default recommendation in the current Slurm release at authoring time. -->
+Alternate plugin: `topology/block` was added in Slurm 24.05 and models block / rail-affinity more naturally — it is increasingly adopted on NVLink-domain and rail-aligned AI fabrics. See [slurm.schedmd.com/topology.html](https://slurm.schedmd.com/topology.html) for current status. This chapter uses `topology/tree` because it remains the broadly deployed topology plugin; the SchedMD default when no `TopologyPlugin` is set is `topology/flat` (no topology awareness).
 
 ## Where the tree comes from — discovery, not hand-edit
 

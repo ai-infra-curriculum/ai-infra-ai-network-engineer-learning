@@ -12,7 +12,7 @@ Chapter 4 (pKey-aware SR-IOV, RDMA shared device plugin) is the deeper cut on th
 
 Primary references:
 
-- NVIDIA Network Operator — [docs.nvidia.com/networking/display/cokan10](https://docs.nvidia.com/networking/display/cokan10/) and [github.com/Mellanox/network-operator](https://github.com/Mellanox/network-operator). <!-- needs-research: confirm the current canonical documentation URL at authoring time. -->
+- NVIDIA Network Operator — versioned docs at [docs.nvidia.com/networking/display/kubernetes26100/index.html](https://docs.nvidia.com/networking/display/kubernetes26100/index.html) (v26.10.0 at the time of writing; see the version index at [networking-docs.nvidia.com/software/cloud-orchestration/nvidiatab-network-operator](https://networking-docs.nvidia.com/software/cloud-orchestration/nvidiatab-network-operator)) and source at [github.com/Mellanox/network-operator](https://github.com/Mellanox/network-operator).
 - NVIDIA GPU Operator — [docs.nvidia.com/datacenter/cloud-native/gpu-operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/).
 - Multus CNI — [github.com/k8snetworkplumbingwg/multus-cni](https://github.com/k8snetworkplumbingwg/multus-cni).
 - SR-IOV CNI plugin — [github.com/k8snetworkplumbingwg/sriov-cni](https://github.com/k8snetworkplumbingwg/sriov-cni).
@@ -179,14 +179,14 @@ The Kubernetes well-known labels for topology hints:
 - `topology.kubernetes.io/zone` — availability zone or failure domain.
 - `kubernetes.io/hostname` — node hostname (always populated).
 
-The cluster-topology-label convention for AI fabrics layers additional labels on top:
+There is no single formally reserved namespace for AI-fabric topology labels; the convention varies by stack. An illustrative shape (names are examples — pick whatever Kueue / Volcano in your cluster are configured to schedule against):
 
 - `topology.network.ai/rack=rack-07`
 - `topology.network.ai/leaf=leaf-rail0-07`
 - `topology.network.ai/rail=0,1,2,3`
 - `topology.network.ai/spine=spine-rail0-01`
 
-<!-- needs-research: the `topology.network.ai/*` label convention above is a reasonable shape but there is no formally reserved namespace yet; verify your cluster's convention and align with what Kueue / Volcano schedule against. -->
+A real deployed scheme worth knowing is NVIDIA Topograph, which publishes a variable-depth fabric hierarchy as `fabric.topograph.run/tier-0`, `fabric.topograph.run/tier-1`, … with `tier-0` being the leaf switch closest to the node — see [docs.nvidia.com/topograph/reference/node-labels-and-annotations](https://docs.nvidia.com/topograph/reference/node-labels-and-annotations/).
 
 These labels have to be populated on every node. Two patterns:
 
@@ -223,7 +223,7 @@ spec:
 
 A pod then claims `rdma-rail-nic` with constraints like "same rail label as my ResourceClaim group" — gang-affinity across the claim group.
 
-<!-- needs-research: DRA is in active development; the GA status, exact resource.k8s.io API group version, and vendor-supplied driver names change release-to-release. Confirm against Kubernetes release notes at authoring time. -->
+DRA graduated to GA in Kubernetes v1.34 (August 2025), and the stable API group is `resource.k8s.io/v1` — the `v1beta1` shape in the sketch above is the older group version that the final v1 spec supersedes. Vendor driver names and attribute keys still vary release-to-release; always cross-check against [kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates](https://kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates/) and the driver's own documentation.
 
 For now, the deployed shape in most AI-fabric Kubernetes clusters is still the device-plugin + topology-label model. DRA is where the model is going; the operator stack is being rewritten to expose DeviceClasses. Plan for migration; don't rip out device plugins today.
 

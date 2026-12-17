@@ -19,7 +19,7 @@ Primary references for the chapters and exercises in this module. Scheduler and 
 
 - `linux-rdma/infiniband-diags` — `ibnetdiscover(8)`, `ibtracert(8)`, `ibroute(8)` — [github.com/linux-rdma/infiniband-diags](https://github.com/linux-rdma/infiniband-diags).
 - NVIDIA UFM Enterprise User Manual — [docs.nvidia.com/networking/display/ufmenterpriseumlatest](https://docs.nvidia.com/networking/display/ufmenterpriseumlatest/). REST API, fabric export.
-- NVIDIA UFM Telemetry documentation — [docs.nvidia.com/networking/display/ufmtelemetry](https://docs.nvidia.com/networking/display/ufmtelemetry/). <!-- needs-research: confirm current URL slug at authoring time. -->
+- NVIDIA UFM Telemetry documentation — [docs.nvidia.com/networking/display/ufmtelemetryum](https://docs.nvidia.com/networking/display/ufmtelemetryum) (redirects to [networking-docs.nvidia.com/ufmtelemetry](https://networking-docs.nvidia.com/ufmtelemetry)).
 - OpenSM, `partitions.conf(5)` — [github.com/linux-rdma/opensm](https://github.com/linux-rdma/opensm). pKey membership definitions.
 
 ## Container runtime — pyxis and enroot (Chapter 2, Exercise 2)
@@ -37,13 +37,13 @@ Primary references for the chapters and exercises in this module. Scheduler and 
 - Kubernetes Scheduling Framework — [kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework](https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/).
 - Kubernetes well-known labels / annotations / taints — [kubernetes.io/docs/reference/labels-annotations-taints](https://kubernetes.io/docs/reference/labels-annotations-taints/).
 - Kubernetes Device Plugins — [kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/).
-- Kubernetes Dynamic Resource Allocation (DRA) — [kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation](https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/). <!-- needs-research: confirm GA/beta status at authoring time. -->
+- Kubernetes Dynamic Resource Allocation (DRA) — [kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation](https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/). GA since Kubernetes v1.34 under the `resource.k8s.io/v1` API group ([kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates](https://kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates/)).
 - Kubernetes Pod Topology Spread Constraints — [kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/).
 - Kubernetes PriorityClass — [kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/).
 
 ## NVIDIA Network Operator stack (Chapters 3, 4, Exercise 3)
 
-- NVIDIA Network Operator — [github.com/Mellanox/network-operator](https://github.com/Mellanox/network-operator) and [docs.nvidia.com/networking/display/cokan10](https://docs.nvidia.com/networking/display/cokan10/). <!-- needs-research: confirm current canonical documentation URL at authoring time. -->
+- NVIDIA Network Operator — [github.com/Mellanox/network-operator](https://github.com/Mellanox/network-operator) and versioned docs at [docs.nvidia.com/networking/display/kubernetes26100/index.html](https://docs.nvidia.com/networking/display/kubernetes26100/index.html) (v26.10.0 at time of writing; version index at [networking-docs.nvidia.com/software/cloud-orchestration/nvidiatab-network-operator](https://networking-docs.nvidia.com/software/cloud-orchestration/nvidiatab-network-operator)).
 - NVIDIA GPU Operator — [docs.nvidia.com/datacenter/cloud-native/gpu-operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/). Companion operator; typically co-installed.
 - SR-IOV Network Operator — [github.com/k8snetworkplumbingwg/sriov-network-operator](https://github.com/k8snetworkplumbingwg/sriov-network-operator). VF lifecycle controller.
 - SR-IOV CNI plugin — [github.com/k8snetworkplumbingwg/sriov-cni](https://github.com/k8snetworkplumbingwg/sriov-cni).
@@ -67,7 +67,7 @@ Primary references for the chapters and exercises in this module. Scheduler and 
 ## MPI launchers and transport libraries (Chapter 6, Exercise 5)
 
 - Open MPI — [docs.open-mpi.org](https://docs.open-mpi.org/). User guide, FAQ, `ompi_info` reference.
-- Open MPI MCA parameter reference — [docs.open-mpi.org/en/main/tuning-apps/mca-params.html](https://docs.open-mpi.org/en/main/tuning-apps/mca-params.html). <!-- needs-research: confirm stability of path at authoring time. -->
+- Open MPI Modular Component Architecture (MCA) reference — [docs.open-mpi.org/en/main/mca.html](https://docs.open-mpi.org/en/main/mca.html) (per-release copies also live under `/en/v5.0.x/mca.html`).
 - PRRTE — [github.com/openpmix/prrte](https://github.com/openpmix/prrte). The PMIx-native launcher in Open MPI 5.x.
 - MPICH — [mpich.org](https://www.mpich.org/) and [github.com/pmodels/mpich](https://github.com/pmodels/mpich). Hydra launcher under `src/pm/hydra`.
 - UCX documentation — [openucx.readthedocs.io](https://openucx.readthedocs.io/). Environment variables, transport selection.
@@ -76,7 +76,7 @@ Primary references for the chapters and exercises in this module. Scheduler and 
 - NVIDIA NCCL GitHub — [github.com/NVIDIA/nccl](https://github.com/NVIDIA/nccl).
 - NVIDIA HPC-X documentation — [docs.nvidia.com/networking/hpcx](https://docs.nvidia.com/networking/hpcx/). Bundled MPI + UCX + HCOLL stack.
 - GPUDirect RDMA — [docs.nvidia.com/cuda/gpudirect-rdma](https://docs.nvidia.com/cuda/gpudirect-rdma/).
-- IBM Platform LSF, PBS Pro, Altair Grid Engine — less-common schedulers; refer to vendor docs if you encounter them. <!-- needs-research: add specific URLs if targeted at a non-Slurm cluster. -->
+- IBM Platform LSF, PBS Pro, Altair Grid Engine — less-common schedulers; refer to vendor docs if you encounter them.
 
 ## Kubeflow / platform-side context (Chapter 7)
 

@@ -199,7 +199,7 @@ This means the **tenant-to-pool mapping is a capacity plan**, not an on-demand d
 
 ### 4. BlueField DPU complication
 
-If the "NIC" is a BlueField DPU running in DPU mode, the host sees a virtual device, and the "VF" is actually a representor. The pKey / VLAN / rate-limit enforcement lives on the DPU, not on the host. The DeviceClass abstraction that scheduler uses to pick the "NIC" is still a Kubernetes construct; the operator has to be configured to talk to the DPU control plane. See `mod-110` Chapter 3 for the DPU trust boundary; the operator stack detail here is NVIDIA-specific and evolving. <!-- needs-research: confirm the current DPU-mode operator configuration shape against the latest Network Operator release. -->
+If the "NIC" is a BlueField DPU running in DPU mode, the host sees a virtual device, and the "VF" is actually a representor. The pKey / VLAN / rate-limit enforcement lives on the DPU, not on the host. The DeviceClass abstraction that scheduler uses to pick the "NIC" is still a Kubernetes construct; the operator has to be configured to talk to the DPU control plane. See `mod-110` Chapter 3 for the DPU trust boundary. On the orchestration side, NVIDIA's current Kubernetes-native story for provisioning and managing BlueField DPUs as cluster nodes is the **DOCA Platform Framework (DPF)**, which runs alongside (and composes with) the Network Operator — see [networking-docs.nvidia.com/doca/archive/3-6-1/doca-platform-framework-dpf](https://networking-docs.nvidia.com/doca/archive/3-6-1/doca-platform-framework-dpf). The exact CR shapes evolve release-to-release, so treat the Network Operator / DPF version pair as a single moving target and track their release notes together.
 
 ## Debugging the VF → pKey → GID chain
 
