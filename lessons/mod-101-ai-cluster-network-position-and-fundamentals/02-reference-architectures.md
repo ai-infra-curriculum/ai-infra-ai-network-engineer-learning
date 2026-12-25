@@ -64,7 +64,7 @@ Treat this chapter as a side-by-side comparison exercise disguised as a reading.
 
 - **Node.** P5 / P5e (H100 / H200) and successor Trn / P instance families. 8× GPUs per node, NVLink intra-node.
 - **Inter-node compute fabric.** **Custom.** AWS EFA on the wire is Ethernet-framed, but the transport is **SRD (Scalable Reliable Datagram)** — a custom reliable, multipath, out-of-order-delivery transport that takes over from TCP/RDMA for RDMA-style verbs via libfabric. Clusters today scale to the tens of thousands of GPUs at a single UltraCluster.
-- **Rails per GPU.** 32× 100 Gb/s EFA interfaces per P5 node (3.2 Tb/s aggregate), per the EFA product page. <!-- needs-research: confirm against the current P5e / P5 instance spec; EFAv2 and EFAv3 shipped more aggregate bandwidth per node on successor types. -->
+- **Rails per GPU.** 32× 100 Gb/s EFA interfaces per P5 node (3.2 Tb/s aggregate), per the [AWS P5 product page](https://aws.amazon.com/ec2/instance-types/p5/); P5e and P5en match the same 3.2 Tb/s EFA ceiling.
 - **Collective libraries.** [`aws-ofi-nccl`](https://github.com/aws/aws-ofi-nccl) plugs NCCL into libfabric → EFA/SRD. NCCL's algorithmic choices stay the same; the transport under it is AWS-specific.
 - **Scheduler.** EKS, ParallelCluster, SageMaker HyperPod — AWS-native control planes.
 - **Operator profile.** Hyperscaler (AWS and anybody who buys GPU capacity from AWS at P5-and-up scale).
@@ -79,7 +79,7 @@ Treat this chapter as a side-by-side comparison exercise disguised as a reading.
 
 - **Node.** BM.GPU4 / BM.GPU.H100 / BM.GPU.H200 / and newer superchip families; same 8-GPU DGX-style topology intra-node.
 - **Inter-node compute fabric.** **RoCEv2** on a custom Oracle fabric. Oracle has publicly highlighted both NVIDIA Spectrum-X deployments and partnerships with network vendors for its Supercluster. Clusters at tens of thousands of GPUs.
-- **Rails per GPU.** 8 RDMA NICs per GPU server, each at 400 Gb/s on the H100/H200 generation (3.2 Tb/s aggregate per node), per Oracle's public spec sheets. <!-- needs-research: confirm exact per-GPU-generation numbers against the current Supercluster datasheet. -->
+- **Rails per GPU.** 8 RDMA NICs per GPU server, each at 400 Gb/s on the H100/H200 generation (3.2 Tb/s aggregate per node), per [Oracle's OCI Supercluster overview](https://www.oracle.com/cloud/compute/gpu/) and the [BM.GPU.H100/H200 datasheets](https://blogs.oracle.com/cloud-infrastructure/zettascale-osu-nccl-benchmark-h100-ai-workloads).
 - **Scheduler.** OCI-native (Compute + Bare Metal + Networking services) with Slurm / K8s / Ray on top.
 - **Operator profile.** Hyperscaler cloud offering its capacity to frontier labs (OpenAI partnership as the headline consumer).
 
